@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffdce8">
+  <title>AURA OS</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+:root{--pink:#ffdce8;--pink2:#ffc6d9;--lilac:#dccbfa;--purple:#eadcfb;--ink:#624c70;--glass:rgba(255,255,255,.68);--line:rgba(255,255,255,.78);font-family:Nunito,system-ui,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;overflow:hidden;background:#fceaf3}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;color:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #a981d8;outline-offset:2px}.hidden{display:none!important}
+.glass{background:var(--glass);backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 12px 40px #9e78ad24}
+.boot-screen,.login-screen{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 20% 20%,#fff 0,#ffe5f0 36%,#e8ddff 100%);z-index:1000}.boot-butterfly{font-size:76px;animation:float 2s ease-in-out infinite}.boot-name{font-size:32px;font-weight:800;letter-spacing:5px;margin:8px}.boot-screen p{opacity:.7}.loading-track{height:7px;width:220px;background:#ffffff9c;border-radius:20px;margin:18px auto;overflow:hidden}.loading-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb9d1,#bda0f1);border-radius:20px;animation:load 1.8s forwards}
+@keyframes load{to{width:100%}}@keyframes float{50%{transform:translateY(-13px) rotate(7deg)}}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.login-card{width:min(90vw,370px);padding:34px;border-radius:30px}.big-butterfly{font-size:55px}.login-card h1{letter-spacing:4px;margin:2px}.login-card p{margin-top:5px}.avatar{font-size:38px;margin:15px}.login-card input{width:100%;padding:12px;border:1px solid #ead8f5;border-radius:14px;background:#fff9;margin:8px 0}.primary{padding:12px 20px;border-radius:14px;background:linear-gradient(120deg,#ffc5dc,#d6c5fa);font-weight:800}.error{color:#b34e75;min-height:18px}
+.desktop{position:fixed;inset:0;background:linear-gradient(130deg,#ffe6f0aa,#e6d9ff99),url('') center/cover;transition:filter .2s;overflow:hidden}.desktop:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 80% 15%,#fff9,transparent 23%),radial-gradient(circle at 12% 80%,#ffc7df88,transparent 30%)}.desktop-top{position:absolute;top:15px;left:18px;right:18px;display:flex;justify-content:space-between;z-index:2}.brand-pill{padding:9px 15px;border-radius:18px;font-weight:800}.desktop-tools{display:flex;gap:8px}.icon-button{width:40px;height:40px;border-radius:14px;font-size:18px}.desktop-icons{position:absolute;top:82px;left:20px;display:grid;grid-template-columns:repeat(2,78px);gap:12px;z-index:1}.desktop-icon{background:transparent;border-radius:16px;padding:9px 4px;color:#634f73;text-shadow:0 1px 8px white}.desktop-icon:hover{background:#ffffff73}.desktop-icon span{display:block;font-size:29px;margin-bottom:3px}
+.taskbar{position:absolute;z-index:20;bottom:12px;left:50%;transform:translateX(-50%);height:58px;min-width:min(94vw,480px);border-radius:22px;display:flex;align-items:center;gap:8px;padding:7px 12px}.start-button{font-size:24px;background:linear-gradient(130deg,#ffd4e5,#d9c8ff);width:43px;height:43px;border-radius:15px}.taskbar-apps{display:flex;gap:5px}.taskbar-apps button,.tray-button{background:#ffffff80;border-radius:12px;padding:8px}.taskbar-spacer{flex:1}.clock{text-align:right;min-width:65px;font-size:12px;line-height:1.15}.clock strong,.clock small{display:block}.clock small{opacity:.7}
+.start-menu{position:absolute;z-index:30;bottom:82px;left:18px;width:min(92vw,390px);border-radius:24px;padding:18px;animation:fade .2s}.start-heading{display:flex;justify-content:space-between;align-items:center}.start-heading small{display:block;opacity:.65}.tiny{background:transparent}.start-menu input{width:100%;padding:11px;border-radius:13px;border:1px solid #ead8f5;background:#fff9;margin:14px 0}.app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.app-tile{padding:10px 3px;background:#fff8;border-radius:14px;display:grid;gap:4px;justify-items:center;font-size:12px}.app-tile span{font-size:25px}.start-footer{display:flex;justify-content:space-between;margin-top:14px}.start-footer button{background:#fff8;padding:9px 12px;border-radius:12px}
+.context-menu{position:absolute;z-index:50;width:200px;padding:7px;border-radius:15px}.context-menu button{display:block;width:100%;text-align:left;padding:9px;background:transparent;border-radius:9px}.context-menu button:hover{background:#fff9}
+.window{position:absolute;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%);width:min(720px,90vw);height:min(520px,75vh);min-width:290px;min-height:220px;background:#fffafdf2;border:1px solid #fff;border-radius:20px;box-shadow:0 20px 70px #76548a38;overflow:hidden;display:flex;flex-direction:column;animation:fade .18s}.window.maximized{inset:12px 12px 82px!important;width:auto!important;height:auto!important;transform:none!important}.window.minimized{display:none}.window-title{height:43px;flex-shrink:0;background:linear-gradient(100deg,#ffd8e8,#e4d8ff);display:flex;align-items:center;padding:0 12px;gap:8px;cursor:move;user-select:none}.window-title strong{flex:1}.window-title button{width:27px;height:27px;border-radius:9px;background:#ffffff9c}.window-body{padding:16px;overflow:auto;flex:1}.window-body h2{margin:0 0 12px}.window-body input,.window-body textarea,.window-body select{border:1px solid #ead8f5;border-radius:11px;padding:10px;background:#fff;width:100%;color:#59466b}.window-body textarea{min-height:150px;resize:vertical}.app-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.soft-button{background:#f3e8fb;padding:9px 12px;border-radius:11px}.soft-button:hover{background:#eadbfa}.muted{font-size:12px;opacity:.68}.note-layout{display:grid;grid-template-columns:150px 1fr;gap:12px;height:100%}.note-list{display:flex;flex-direction:column;gap:6px}.note-list button{text-align:left;padding:9px;border-radius:10px;background:#f7edf9}.note-editor{display:flex;flex-direction:column;gap:8px}.note-editor textarea{flex:1;min-height:150px}.calc{max-width:330px;margin:auto}.calc-display{font-size:25px;text-align:right;margin-bottom:10px}.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.calc-grid button{padding:14px;background:#f3e7fa;border-radius:12px;font-size:18px}.calendar-head{display:flex;justify-content:space-between;align-items:center}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}.calendar-grid div{min-height:55px;background:#f8effb;border-radius:9px;padding:6px;font-size:12px}.calendar-grid .day-name{min-height:25px;background:transparent;font-weight:800}.task-row{display:flex;align-items:center;gap:8px;background:#f8effb;padding:9px;border-radius:10px;margin:7px 0}.task-row span{flex:1}.task-row.done span{text-decoration:line-through;opacity:.5}.setting-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #f0e5f5}.setting-row label{font-weight:700}.setting-row button,.setting-row select{max-width:220px}.file-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}.file-item{background:#f8effb;border-radius:12px;padding:15px;text-align:center;overflow-wrap:anywhere}.toast-area{position:absolute;right:15px;top:65px;z-index:70}.toast{background:#fffdf4eF;border:1px solid white;border-radius:15px;padding:12px 16px;margin:8px;box-shadow:0 8px 30px #76548a24;animation:fade .2s}
+.control-panel{position:absolute;right:16px;bottom:82px;width:min(92vw,310px);z-index:35;border-radius:20px;padding:16px}.quick-grid{display:grid;gap:9px}.quick-grid button,.quick-grid label{background:#fff9;border-radius:12px;padding:10px;text-align:left}.quick-grid b{float:right}.quick-grid input{width:100%}
+.screensaver{position:absolute;inset:0;z-index:90;background:radial-gradient(circle at 50% 45%,#fff8,#e9d9ff 50%,#ffcfe2);display:grid;place-content:center;text-align:center}.screen-saver-art{font-size:75px;animation:float 3s ease-in-out infinite}.screensaver-clock{font-size:34px;font-weight:800;margin:20px}.screensaver-controls{position:absolute;bottom:25px;right:25px}.screensaver-controls button{background:#fff9;padding:10px 16px;border-radius:12px}
+body.dark{--ink:#f6e9ff;--glass:rgba(45,30,65,.76);background:#241a35}.dark .desktop{background:linear-gradient(135deg,#281c43,#4b2d56)}.dark .window{background:#352844;color:#f8eaff}.dark .window-title{background:linear-gradient(100deg,#5c365c,#48396e)}.dark .window-body input,.dark .window-body textarea{background:#493858;color:#fff}.dark .desktop-icon{color:#fff}.dark .soft-button,.dark .task-row,.dark .file-item,.dark .calendar-grid div{background:#574166;color:#fff}
+@media(max-width:560px){.desktop-icons{grid-template-columns:repeat(2,70px);left:8px}.window{width:94vw;height:72vh}.note-layout{grid-template-columns:95px 1fr}.taskbar{min-width:94vw}.app-grid{grid-template-columns:repeat(4,1fr)}}
+
+  </style>
+</head>
+<body>
+  <div id="boot" class="boot-screen">
+    <div class="boot-butterfly">🦋</div>
+    <div class="boot-name">AURA OS</div>
+    <div class="loading-track"><span></span></div>
+    <p>Waking up your magical garden...</p>
+  </div>
+
+  <main id="login" class="login-screen hidden">
+    <div class="login-card glass">
+      <div class="big-butterfly">🦋</div>
+      <h1>AURA OS</h1>
+      <p>Your little magical space</p>
+      <div class="avatar">🌷</div>
+      <h2 id="loginName">Welcome!</h2>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="12" placeholder="Enter PIN (if enabled)" aria-label="Profile PIN">
+      <p id="loginError" class="error"></p>
+      <button id="loginButton" class="primary">Enter AURA OS</button>
+    </div>
+  </main>
+
+  <main id="desktop" class="desktop hidden">
+    <div class="desktop-top">
+      <div class="brand-pill glass">🦋 AURA OS</div>
+      <div class="desktop-tools">
+        <button class="icon-button glass" data-app="calendar" title="Calendar">📅</button>
+        <button class="icon-button glass" data-app="notes" title="Quick notes">📝</button>
+        <button class="icon-button glass" id="desktopLock" title="Lock">🔒</button>
+      </div>
+    </div>
+    <div id="desktopIcons" class="desktop-icons">
+      <button class="desktop-icon" data-app="files"><span>📁</span>Files</button>
+      <button class="desktop-icon" data-app="notes"><span>📝</span>Notes</button>
+      <button class="desktop-icon" data-app="calculator"><span>🧮</span>Calculator</button>
+      <button class="desktop-icon" data-app="calendar"><span>📅</span>Calendar</button>
+      <button class="desktop-icon" data-app="tasks"><span>☑️</span>Tasks</button>
+      <button class="desktop-icon" data-app="media"><span>🎵</span>Media</button>
+      <button class="desktop-icon" data-app="browser"><span>🌐</span>Browser</button>
+      <button class="desktop-icon" data-app="settings"><span>⚙️</span>Settings</button>
+    </div>
+    <div id="windowLayer"></div>
+    <div id="startMenu" class="start-menu glass hidden">
+      <div class="start-heading"><div><strong>🌸 AURA Garden</strong><small id="startGreeting">A little magic for your day</small></div><button id="closeStart" class="tiny">✕</button></div>
+      <input id="appSearch" type="search" placeholder="Search apps...">
+      <div id="appGrid" class="app-grid"></div>
+      <div class="start-footer"><button data-app="settings">⚙️ Settings</button><button id="startLock">🔒 Lock</button></div>
+    </div>
+    <div id="contextMenu" class="context-menu glass hidden">
+      <button data-action="refresh">↻ Refresh</button>
+      <button data-action="wallpaper">🌸 Change wallpaper</button>
+      <button data-app="settings">⚙️ Personalize</button>
+      <button data-action="newfolder">📁 New folder</button>
+      <button data-app="calendar">📅 Calendar</button>
+    </div>
+    <footer class="taskbar glass">
+      <button id="startButton" class="start-button">🦋</button>
+      <div id="taskbarApps" class="taskbar-apps"></div>
+      <div class="taskbar-spacer"></div>
+      <button id="controlButton" class="tray-button" title="Quick settings">☼</button>
+      <div class="clock"><strong id="clockTime">12:00</strong><small id="clockDate"></small></div>
+    </footer>
+    <section id="controlPanel" class="control-panel glass hidden">
+      <h3>Quick settings</h3>
+      <div class="quick-grid">
+        <button data-toggle="wifi">📶 Wi-Fi <b id="wifiState">Display</b></button>
+        <button data-toggle="bluetooth">ᛒ Bluetooth <b id="bluetoothState">Display</b></button>
+        <button data-toggle="theme">🌙 Theme <b id="themeState">Light</b></button>
+        <label>App brightness <input id="brightness" type="range" min="70" max="120" value="100"></label>
+        <label>Media volume <input id="volume" type="range" min="0" max="100" value="70"></label>
+      </div>
+      <p class="muted">Wi-Fi and Bluetooth are display-only indicators in a browser. Brightness and volume affect AURA OS content only.</p>
+    </section>
+    <div id="toastArea" class="toast-area"></div>
+    <div id="screensaver" class="screensaver hidden">
+      <div class="screen-saver-art" id="screenSaverArt">🦋 ✨ 🌸</div>
+      <div id="screensaverClock" class="screensaver-clock"></div>
+      <div class="screensaver-controls"><button id="exitScreensaver">Return</button></div>
+    </div>
+  </main>
+  <input id="filePicker" type="file" multiple hidden>
+  <input id="imagePicker" type="file" accept="image/*" multiple hidden>
+  <input id="audioPicker" type="file" accept="audio/*" multiple hidden>
+  <input id="wallpaperPicker" type="file" accept="image/*" multiple hidden>
+  <script>
+(() => {
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const APPS={files:["📁","Files"],notes:["📝","Notes"],calculator:["🧮","Calculator"],calendar:["📅","Calendar"],tasks:["☑️","Tasks"],media:["🎵","Media"],browser:["🌐","Browser"],settings:["⚙️","Settings"],viewer:["🖼️","Image viewer"],pdf:["📄","PDF viewer"]};
+const defaults={theme:"light",wallpaper:"garden",wallpapers:[],notes:[{id:1,title:"Welcome to AURA OS",body:"Your ideas live here. Create a note and it will save automatically.",folder:"My Notes"}],tasks:[],events:[],profile:"My Profile",pin:"",screensaver:"all",screensaverDelay:5,lockDelay:5,screenMusic:"",clockFont:"Nunito",clockColor:"#624c70",volume:70,brightness:100,apps:[],widgets:[]};
+let data=load(), activeNote=0, winCount=0, idleTimer, saverTimer, slideshowTimer, audioUrls=[];
+function load(){try{return {...defaults,...JSON.parse(localStorage.getItem("aura-data")||"{}")}}catch{return {...defaults}}}
+function save(){localStorage.setItem("aura-data",JSON.stringify(data))}
+function toast(msg){let el=document.createElement("div");el.className="toast";el.textContent="🦋 "+msg;$("#toastArea").append(el);setTimeout(()=>el.remove(),3000)}
+function show(id){$(id).classList.remove("hidden")}function hide(id){$(id).classList.add("hidden")}
+function boot(){setTimeout(()=>{hide("#boot");$("#loginName").textContent="Welcome, "+data.profile+"!";show("#login")},1900)}
+function enter(){let pin=$("#pinInput").value;if(data.pin&&pin!==data.pin){$("#loginError").textContent="Incorrect PIN. Please try again.";return}hide("#login");show("#desktop");applyTheme();updateClock();resetIdle();startSlideshow();toast("Welcome to your magical garden!")}
+$("#loginButton").onclick=enter;$("#pinInput").addEventListener("keydown",e=>{if(e.key==="Enter")enter()});
+function applyTheme(){document.body.classList.toggle("dark",data.theme==="dark");$("#themeState").textContent=data.theme==="dark"?"Dark":"Light";$("#volume").value=data.volume;$("#brightness").value=data.brightness}
+function updateClock(){let d=new Date();$("#clockTime").textContent=d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});$("#clockDate").textContent=d.toLocaleDateString([],{month:"short",day:"numeric"});$("#screensaverClock").textContent=d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+" · "+d.toLocaleDateString()}
+setInterval(updateClock,1000);
+function resetIdle(){clearTimeout(idleTimer);clearTimeout(saverTimer);if($("#desktop").classList.contains("hidden"))return;idleTimer=setTimeout(()=>startScreensaver(),data.screensaverDelay*60000)}
+["mousemove","keydown","mousedown","touchstart"].forEach(ev=>document.addEventListener(ev,()=>{if(!$("#screensaver").classList.contains("hidden"))return;resetIdle()}));
+function startScreensaver(){show("#screensaver");let art=data.screensaver==="all"?"🦋 ✨ 🌸":data.screensaver==="flowers"?"🌷 🌸 🌼":data.screensaver==="stars"?"✨ ⭐ 🌙":"🦋 🦋 ✨";$("#screenSaverArt").textContent=art;updateClock();if(data.screenMusic){let a=new Audio(data.screenMusic);a.loop=true;a.volume=data.volume/100;a.play().catch(()=>{});window.saverAudio=a}}
+function stopScreensaver(){hide("#screensaver");if(window.saverAudio){window.saverAudio.pause();window.saverAudio=null}resetIdle()}
+$("#exitScreensaver").onclick=stopScreensaver;$("#screensaver").addEventListener("click",e=>{if(e.target.id==="screensaver")stopScreensaver()});
+function startSlideshow(){clearInterval(slideshowTimer);if(!data.wallpapers?.length)return;let i=0;slideshowTimer=setInterval(()=>{let url=data.wallpapers[i++%data.wallpapers.length];$("#desktop").style.backgroundImage=`linear-gradient(130deg,#ffe6f055,#e6d9ff55),url("${url}")`;$("#desktop").style.backgroundSize="cover";$("#desktop").style.backgroundPosition="center"},30000)}
+function toggleStart(){ $("#startMenu").classList.toggle("hidden");hide("#controlPanel");hide("#contextMenu")}
+$("#startButton").onclick=toggleStart;$("#closeStart").onclick=()=>hide("#startMenu");$("#controlButton").onclick=()=>{ $("#controlPanel").classList.toggle("hidden");hide("#startMenu")};$("#desktopLock").onclick=lock;$("#startLock").onclick=lock;
+function lock(){hide("#desktop");hide("#startMenu");hide("#controlPanel");show("#login");$("#pinInput").value="";$("#loginError").textContent="";$("#loginName").textContent="Welcome back, "+data.profile+"!"}
+function renderAppGrid(filter=""){let g=$("#appGrid");g.innerHTML="";Object.entries(APPS).filter(([k,v])=>(k+" "+v[1]).toLowerCase().includes(filter.toLowerCase())).forEach(([k,v])=>{let b=document.createElement("button");b.className="app-tile";b.innerHTML=`<span>${v[0]}</span>${v[1]}`;b.onclick=()=>openApp(k);g.append(b)})}
+$("#appSearch").oninput=e=>renderAppGrid(e.target.value);renderAppGrid();
+$$("[data-app]").forEach(b=>b.addEventListener("click",()=>openApp(b.dataset.app)));
+function openApp(app){hide("#startMenu");hide("#controlPanel");if(!APPS[app])return;let existing=$(`[data-window="${app}"]`);if(existing){existing.classList.remove("minimized");existing.style.zIndex=++winCount;return}
+let w=document.createElement("section");w.className="window";w.dataset.window=app;w.style.zIndex=++winCount;w.innerHTML=`<div class="window-title"><span>${APPS[app][0]}</span><strong>${APPS[app][1]}</strong><button data-min>—</button><button data-max>□</button><button data-close>×</button></div><div class="window-body">${appContent(app)}</div>`;$("#windowLayer").append(w);
+w.querySelector("[data-close]").onclick=()=>{w.remove();updateTaskbar()};w.querySelector("[data-min]").onclick=()=>{w.classList.add("minimized");updateTaskbar()};w.querySelector("[data-max]").onclick=()=>w.classList.toggle("maximized");makeDraggable(w);wireApp(app,w);updateTaskbar()
+}
+function makeDraggable(w){let bar=w.querySelector(".window-title"),sx,sy,ox,oy;bar.onpointerdown=e=>{if(e.target.tagName==="BUTTON"||w.classList.contains("maximized"))return;sx=e.clientX;sy=e.clientY;let r=w.getBoundingClientRect();ox=r.left;oy=r.top;bar.setPointerCapture(e.pointerId);bar.onpointermove=ev=>{w.style.left=(ox+ev.clientX-sx+w.offsetWidth/2)+"px";w.style.top=(oy+ev.clientY-sy+w.offsetHeight/2)+"px";w.style.transform="translate(-50%,-50%)"};bar.onpointerup=()=>{bar.onpointermove=null}}}
+function appContent(app){
+if(app==="notes")return `<div class="app-toolbar"><button class="soft-button" id="newNote">＋ New note</button><button class="soft-button" id="newFolder">＋ Folder</button><span class="muted">Autosaves on every change</span></div><div class="note-layout"><div class="note-list" id="noteList"></div><div class="note-editor"><input id="noteTitle" placeholder="Note title"><input id="noteFolder" placeholder="Folder name"><textarea id="noteBody" placeholder="Write something magical..."></textarea></div></div>`;
+if(app==="calculator")return `<div class="calc"><input class="calc-display" id="calcDisplay" value="0" readonly><div class="calc-grid">${["7","8","9","÷","4","5","6","×","1","2","3","−","0",".","C","+","(",")","⌫","="].map(x=>`<button data-calc="${x}">${x}</button>`).join("")}</div></div>`;
+if(app==="calendar")return `<div class="calendar-head"><button class="soft-button" id="prevMonth">‹</button><h2 id="monthLabel"></h2><button class="soft-button" id="nextMonth">›</button></div><div class="app-toolbar"><input id="eventText" placeholder="New event title"><input id="eventDate" type="date"><button class="soft-button" id="addEvent">Add event</button></div><div class="calendar-grid" id="calendarGrid"></div><div id="eventList"></div>`;
+if(app==="tasks")return `<div class="app-toolbar"><input id="taskInput" placeholder="Add a task..."><select id="taskPriority"><option>Normal</option><option>High</option><option>Low</option></select><input id="taskDue" type="date"><button class="soft-button" id="addTask">Add task</button></div><div id="taskList"></div>`;
+if(app==="settings")return `<h2>🌸 Personalize AURA OS</h2>
+<div class="setting-row"><label>Appearance</label><select id="themeSelect"><option value="light">Cotton Candy Light</option><option value="dark">Magical Night</option></select></div>
+<div class="setting-row"><label>Profile name</label><input id="profileName"></div>
+<div class="setting-row"><label>Optional profile PIN</label><input id="profilePin" type="password" maxlength="12" placeholder="Leave blank for no PIN"></div>
+<div class="setting-row"><label>Wallpaper slideshow</label><button class="soft-button" id="chooseWallpapers">Choose pictures</button></div>
+<div class="setting-row"><label>Screensaver style</label><select id="saverStyle"><option value="all">Butterflies + flowers + stars</option><option value="flowers">Blooming flowers</option><option value="stars">Stars and glowing lights</option><option value="butterflies">Floating butterflies</option></select></div>
+<div class="setting-row"><label>Screensaver starts after (minutes)</label><select id="saverDelay">${[1,2,5,10,15,30].map(n=>`<option>${n}</option>`).join("")}</select></div>
+<div class="setting-row"><label>Lock screen after (minutes)</label><select id="lockDelay">${[1,2,5,10,15,30].map(n=>`<option>${n}</option>`).join("")}</select></div>
+<div class="setting-row"><label>Screensaver music</label><button class="soft-button" id="chooseMusic">Choose audio file</button></div>
+<div class="setting-row"><label>Screensaver clock color</label><input id="clockColor" type="color"></div>
+<div class="setting-row"><label>Reset settings</label><button class="soft-button" id="resetSettings">Reset defaults</button></div>
+<p class="muted">Settings and app data are saved in this browser on this device. A browser profile PIN is a convenience lock, not strong file security.</p>`;
+if(app==="files")return `<div class="app-toolbar"><button class="soft-button" id="pickFiles">＋ Open local files</button><button class="soft-button" id="pickImages">🖼 Choose images</button><button class="soft-button" id="pickAudio">🎵 Choose audio</button></div><p class="muted">Choose files to view them here. Your files stay on your device; AURA OS only reads files you select.</p><div id="fileResults" class="file-list"></div>`;
+if(app==="media")return `<h2>🎵 Media Player</h2><div class="app-toolbar"><button class="soft-button" id="mediaPick">Choose audio/video</button></div><div id="mediaArea"><p class="muted">Select a local audio or video file to play.</p></div>`;
+if(app==="browser")return `<h2>🌐 AURA Browser</h2><form id="browserForm" class="app-toolbar"><input id="browserAddress" placeholder="Enter a website or search"><button class="soft-button">Go</button></form><p class="muted">For safety and browser compatibility, websites open in a new browser tab.</p><div class="file-item">🦋 Welcome to the AURA Browser</div>`;
+if(app==="viewer")return `<h2>Image viewer</h2><div id="viewerArea"></div>`;
+if(app==="pdf")return `<h2>PDF viewer</h2><p>Choose a PDF from Files to open it in a browser tab.</p>`;
+}
+function wireApp(app,w){
+const q=s=>w.querySelector(s);
+if(app==="notes"){let list=q("#noteList");function draw(){list.innerHTML="";data.notes.forEach(n=>{let b=document.createElement("button");b.textContent="📝 "+n.title;b.onclick=()=>select(n.id);list.append(b)});if(!activeNote&&data.notes[0])select(data.notes[0].id)}function select(id){activeNote=id;let n=data.notes.find(x=>x.id===id);if(!n)return;q("#noteTitle").value=n.title;q("#noteFolder").value=n.folder||"My Notes";q("#noteBody").value=n.body}function update(){let n=data.notes.find(x=>x.id===activeNote);if(!n)return;n.title=q("#noteTitle").value||"Untitled";n.folder=q("#noteFolder").value;n.body=q("#noteBody").value;save();draw()}["noteTitle","noteFolder","noteBody"].forEach(id=>q("#"+id).oninput=update);q("#newNote").onclick=()=>{let n={id:Date.now(),title:"New note",body:"",folder:"My Notes"};data.notes.push(n);activeNote=n.id;save();draw()};q("#newFolder").onclick=()=>{let f=prompt("Name your folder:");if(f){toast("Folder name ready: "+f)}};draw()}
+if(app==="calculator"){let d=q("#calcDisplay");w.querySelectorAll("[data-calc]").forEach(b=>b.onclick=()=>{let x=b.dataset.calc;if(x==="C")d.value="0";else if(x==="⌫")d.value=d.value.slice(0,-1)||"0";else if(x==="="){try{let expr=d.value.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");if(!/^[0-9+\-*/(). ]+$/.test(expr))throw 0;let result=Function('"use strict";return ('+expr+')')();d.value=Number.isFinite(result)?String(result):"Error"}catch{d.value="Error"}}else d.value=d.value==="0"?x:d.value+x})}
+if(app==="calendar"){let view=new Date();function draw(){let y=view.getFullYear(),m=view.getMonth(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate();q("#monthLabel").textContent=view.toLocaleDateString([],{month:"long",year:"numeric"});let g=q("#calendarGrid");g.innerHTML=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(x=>`<div class="day-name">${x}</div>`).join("");for(let i=0;i<first.getDay();i++)g.innerHTML+="<div></div>";for(let d=1;d<=days;d++){let date=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;let has=data.events.some(e=>e.date===date);g.innerHTML+=`<div>${d}${has?"<br>🌸":""}</div>`}q("#eventList").innerHTML=data.events.filter(e=>e.date.startsWith(`${y}-${String(m+1).padStart(2,"0")}`)).map(e=>`<p>📌 ${escapeHtml(e.date)} — ${escapeHtml(e.title)}</p>`).join("")}q("#prevMonth").onclick=()=>{view.setMonth(view.getMonth()-1);draw()};q("#nextMonth").onclick=()=>{view.setMonth(view.getMonth()+1);draw()};q("#addEvent").onclick=()=>{if(!q("#eventText").value||!q("#eventDate").value)return toast("Add an event name and date.");data.events.push({title:q("#eventText").value,date:q("#eventDate").value});save();draw();toast("Event saved!")};draw()}
+if(app==="tasks"){function draw(){q("#taskList").innerHTML="";data.tasks.forEach((t,i)=>{let row=document.createElement("div");row.className="task-row"+(t.done?" done":"");row.innerHTML=`<input type="checkbox" ${t.done?"checked":""}><span>${escapeHtml(t.text)} <small>· ${escapeHtml(t.priority)} ${t.due?"· "+escapeHtml(t.due):""}</small></span><button class="soft-button">×</button>`;row.querySelector("input").onchange=e=>{t.done=e.target.checked;save();draw()};row.querySelector("button").onclick=()=>{data.tasks.splice(i,1);save();draw()};q("#taskList").append(row)})}q("#addTask").onclick=()=>{let text=q("#taskInput").value.trim();if(!text)return;data.tasks.push({text,priority:q("#taskPriority").value,due:q("#taskDue").value,done:false});q("#taskInput").value="";save();draw()};draw()}
+if(app==="settings"){q("#themeSelect").value=data.theme;q("#profileName").value=data.profile;q("#profilePin").value=data.pin;q("#saverStyle").value=data.screensaver;q("#saverDelay").value=data.screensaverDelay;q("#lockDelay").value=data.lockDelay;q("#clockColor").value=data.clockColor;
+q("#themeSelect").onchange=e=>{data.theme=e.target.value;save();applyTheme()};q("#profileName").onchange=e=>{data.profile=e.target.value.trim()||"My Profile";save();$("#loginName").textContent="Welcome, "+data.profile+"!"};q("#profilePin").onchange=e=>{data.pin=e.target.value;save();toast("PIN setting saved.")};q("#saverStyle").onchange=e=>{data.screensaver=e.target.value;save()};q("#saverDelay").onchange=e=>{data.screensaverDelay=+e.target.value;save();resetIdle()};q("#lockDelay").onchange=e=>{data.lockDelay=+e.target.value;save()};q("#clockColor").onchange=e=>{data.clockColor=e.target.value;$("#screensaverClock").style.color=data.clockColor;save()};q("#chooseWallpapers").onclick=()=>$("#wallpaperPicker").click();q("#chooseMusic").onclick=()=>$("#audioPicker").click();q("#resetSettings").onclick=()=>{if(confirm("Reset AURA OS settings?")){localStorage.removeItem("aura-data");location.reload()}}}
+if(app==="files"){q("#pickFiles").onclick=()=>$("#filePicker").click();q("#pickImages").onclick=()=>$("#imagePicker").click();q("#pickAudio").onclick=()=>$("#audioPicker").click()}
+if(app==="media")q("#mediaPick").onclick=()=>$("#audioPicker").click();
+if(app==="browser")q("#browserForm").onsubmit=e=>{e.preventDefault();let v=q("#browserAddress").value.trim();if(!v)return;let url=/^https?:\/\//i.test(v)?v:/^[\w.-]+\.[a-z]{2,}/i.test(v)?"https://"+v:"https://www.google.com/search?q="+encodeURIComponent(v);window.open(url,"_blank","noopener")};
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function updateTaskbar(){$("#taskbarApps").innerHTML="";$$(".window").forEach(w=>{let b=document.createElement("button");b.textContent=APPS[w.dataset.window][0];b.title=APPS[w.dataset.window][1];b.onclick=()=>w.classList.toggle("minimized");$("#taskbarApps").append(b)})}
+function fileCards(files,target){let area=target||$("#fileResults");area.innerHTML="";[...files].forEach(f=>{let url=URL.createObjectURL(f);audioUrls.push(url);let card=document.createElement("div");card.className="file-item";card.textContent=(f.type.startsWith("image/")?"🖼 ":f.type.startsWith("audio/")?"🎵 ":f.type==="application/pdf"?"📄 ":"📁 ")+f.name;card.onclick=()=>{if(f.type.startsWith("image/")){openApp("viewer");let v=$('[data-window="viewer"] #viewerArea');if(v)v.innerHTML=`<img src="${url}" alt="${escapeHtml(f.name)}" style="max-width:100%;max-height:340px;display:block;margin:auto">`}else if(f.type.startsWith("audio/")||f.type.startsWith("video/")){let a=$('[data-window="media"] #mediaArea');if(!a){openApp("media");a=$('[data-window="media"] #mediaArea')}a.innerHTML=f.type.startsWith("video/")?`<video controls src="${url}" style="max-width:100%"></video>`:`<audio controls src="${url}" style="width:100%"></audio>`}else if(f.type==="application/pdf")window.open(url,"_blank","noopener")};area.append(card)})}
+$("#filePicker").onchange=e=>fileCards(e.target.files);$("#imagePicker").onchange=e=>{let files=e.target.files;fileCards(files);if(files[0]){let u=URL.createObjectURL(files[0]);openApp("viewer");$('[data-window="viewer"] #viewerArea').innerHTML=`<img src="${u}" style="max-width:100%;max-height:350px;display:block;margin:auto">`}};
+$("#audioPicker").onchange=e=>{let files=e.target.files;let urls=[...files].map(f=>URL.createObjectURL(f));if(files[0]){data.screenMusic=urls[0];save();let area=$('[data-window="media"] #mediaArea');if(area)area.innerHTML=files[0].type.startsWith("video/")?`<video controls src="${urls[0]}" style="max-width:100%"></video>`:`<audio controls src="${urls[0]}" style="width:100%"></audio>`;toast("Audio selected.")}};
+$("#wallpaperPicker").onchange=e=>{data.wallpapers=[...e.target.files].map(f=>URL.createObjectURL(f));save();startSlideshow();toast("Wallpaper slideshow updated. It lasts for this browser session.")};
+$("#volume").oninput=e=>{data.volume=+e.target.value;save();if(window.saverAudio)window.saverAudio.volume=data.volume/100};$("#brightness").oninput=e=>{$("#desktop").style.filter=`brightness(${e.target.value/100})`;data.brightness=+e.target.value;save()};
+$$("[data-toggle]").forEach(b=>b.onclick=()=>{if(b.dataset.toggle==="theme"){data.theme=data.theme==="dark"?"light":"dark";save();applyTheme()}else toast("This browser cannot change device "+b.dataset.toggle+" settings.")});
+$("#contextMenu").onclick=e=>{let b=e.target.closest("button");if(!b)return;if(b.dataset.action==="wallpaper")$("#wallpaperPicker").click();if(b.dataset.action==="refresh")toast("Desktop refreshed.");if(b.dataset.action==="newfolder")toast("Use Files to select a folder or files.");if(b.dataset.app)openApp(b.dataset.app);hide("#contextMenu")};
+$("#desktop").addEventListener("contextmenu",e=>{if(e.target.closest(".window,.taskbar,.start-menu"))return;e.preventDefault();let m=$("#contextMenu");m.style.left=Math.min(e.clientX,innerWidth-210)+"px";m.style.top=Math.min(e.clientY,innerHeight-230)+"px";show("#contextMenu")});
+document.addEventListener("click",e=>{if(!e.target.closest("#contextMenu")&&!e.target.closest("#desktop"))hide("#contextMenu")});
+$("#desktop").addEventListener("dragover",e=>e.preventDefault());$("#desktop").addEventListener("drop",e=>{e.preventDefault();if(e.dataTransfer.files.length){openApp("files");fileCards(e.dataTransfer.files)}});
+boot();
+})();
+  </script>
+</body>
+</html>
